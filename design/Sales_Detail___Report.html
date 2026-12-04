@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="zh-Hans"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>销售明细与报表 — Nynsbake</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="62cf5de13dc0fc94===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D99B26',
+        'success': '#2F6B4F',
+        'on-success': '#FFFFFF',
+        'warning': '#9F6D00',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#973311',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A27',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#7F5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDBA45',
+        'light-on-secondary-container': '#6F4B00',
+        'light-tertiary': '#005C7A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00769B',
+        'light-on-tertiary-container': '#E1F3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F5',
+        'light-on-background': '#1C1C1A',
+        'light-surface': '#FCF9F5',
+        'light-surface-dim': '#DCDAD6',
+        'light-surface-bright': '#FCF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EF',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E5E2DE',
+        'light-on-surface': '#1C1C1A',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#31302E',
+        'light-inverse-on-surface': '#F3F0EC',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5E1600',
+        'dark-primary-container': '#B84A27',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#FDBA45',
+        'dark-on-secondary': '#432C00',
+        'dark-secondary-container': '#C08508',
+        'dark-on-secondary-container': '#342100',
+        'dark-tertiary': '#7DD1FA',
+        'dark-on-tertiary': '#003547',
+        'dark-tertiary-container': '#00769B',
+        'dark-on-tertiary-container': '#E1F3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131311',
+        'dark-on-background': '#E5E2DE',
+        'dark-surface': '#131311',
+        'dark-surface-dim': '#131311',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C1A',
+        'dark-surface-container': '#20201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DE',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B8',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E5E2DE',
+        'dark-inverse-on-surface': '#31302E',
+        'dark-inverse-primary': '#A53C1A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Bricolage Grotesque"', 'sans-serif'],
+        'label': ['"Bricolage Grotesque"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-surface flex flex-col relative">
+
+    <!-- Shared App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">cookie</span>
+        <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Nynsbake</span>
+      </div>
+      <span class="font-mono text-mono-sm text-light-on-surface-variant bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs rounded-sm tabular-nums" data-design-text-token="mono-sm">MYR · g/ml</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Page Title & Date Range Selector -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">销售明细</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">营业额、原料成本与各渠道收款统计。</p>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="日期范围">
+          <button type="button" data-range="today" class="range-chip min-h-[36px] px-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change text-center">
+            <span data-design-text-token="label-sm">今日</span>
+          </button>
+          <button type="button" data-range="week" class="range-chip min-h-[36px] px-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:border-light-primary transition-colors duration-state-change text-center">
+            <span data-design-text-token="label-sm">本周</span>
+          </button>
+          <button type="button" data-range="month" class="range-chip min-h-[36px] px-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:border-light-primary transition-colors duration-state-change text-center">
+            <span data-design-text-token="label-sm">本月</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Financial Summary Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">营业额</span>
+            <span id="det-revenue" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">RM 149.00</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">原料成本</span>
+            <span id="det-cost" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">RM 41.40</span>
+          </div>
+          <div class="flex flex-col items-end gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">净利润</span>
+            <span id="det-profit" class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">+RM 107.60</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment Method Breakdown -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">按付款方式</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">现金</span>
+            <span id="pay-cash" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">RM 76.00</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">银行卡</span>
+            <span id="pay-card" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">RM 28.00</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">转账</span>
+            <span id="pay-transfer" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">RM 45.00</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">电子钱包</span>
+            <span id="pay-ewallet" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">RM 0.00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Itemized Product Breakdown -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">按烘焙品统计</h2>
+          <span id="det-pcs-sold" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">已售 10 件</span>
+        </div>
+        <div id="det-items-list" class="bg-light-surface-container-lowest border border-light-outline-variant rounded divide-y divide-light-outline-variant">
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">豆蔻肉桂卷</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 件 · 成本 RM 12.40</span>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">RM 48.00</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">+RM 35.60</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">肉桂布里欧修</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">3 件 · 成本 RM 12.60</span>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">RM 45.00</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">+RM 32.40</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">酸种乡村面包</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">1 个 · 成本 RM 8.20</span>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">RM 28.00</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">+RM 19.80</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">焦糖黄油可颂</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">2 件 · 成本 RM 8.20</span>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">RM 28.00</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">+RM 19.80</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="主导航" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-20 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-5">
+      <a href="../baked-goods/BakedGoods.html" class="min-h-[60px] py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bakery_dining</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">烘焙品</span>
+      </a>
+      <a href="../cost-calculator/CostCalculator.html" class="min-h-[60px] py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calculate</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">计算器</span>
+      </a>
+      <a href="../pantry-prices/PantryPrices.html" class="min-h-[60px] py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">原料库</span>
+      </a>
+      <a href="../sales-register/SalesRegister.html" class="min-h-[60px] py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">point_of_sale</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">收银</span>
+      </a>
+      <a href="../sales-detail/SalesDetail.html" aria-current="page" class="min-h-[60px] py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">summarize</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">明细</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const DATA = {
+        today: {
+          rev: 'RM 149.00', cost: 'RM 41.40', profit: '+RM 107.60', pcs: '已售 10 件',
+          pay: { cash: 'RM 76.00', card: 'RM 28.00', transfer: 'RM 45.00', ewallet: 'RM 0.00' },
+          items: [
+            { name: '豆蔻肉桂卷', pcs: '4 件', cost: 'RM 12.40', rev: 'RM 48.00', profit: '+RM 35.60' },
+            { name: '肉桂布里欧修', pcs: '3 件', cost: 'RM 12.60', rev: 'RM 45.00', profit: '+RM 32.40' },
+            { name: '酸种乡村面包', pcs: '1 个', cost: 'RM 8.20', rev: 'RM 28.00', profit: '+RM 19.80' },
+            { name: '焦糖黄油可颂', pcs: '2 件', cost: 'RM 8.20', rev: 'RM 28.00', profit: '+RM 19.80' }
+          ]
+        },
+        week: {
+          rev: 'RM 1,728.00', cost: 'RM 487.40', profit: '+RM 1,240.60', pcs: '已售 112 件',
+          pay: { cash: 'RM 620.00', card: 'RM 528.00', transfer: 'RM 340.00', ewallet: 'RM 240.00' },
+          items: [
+            { name: '焦糖黄油可颂', pcs: '38 件', cost: 'RM 155.80', rev: 'RM 532.00', profit: '+RM 376.20' },
+            { name: '豆蔻肉桂卷', pcs: '32 件', cost: 'RM 99.20', rev: 'RM 384.00', profit: '+RM 284.80' },
+            { name: '酸种乡村面包', pcs: '14 个', cost: 'RM 114.80', rev: 'RM 392.00', profit: '+RM 277.20' },
+            { name: '肉桂布里欧修', pcs: '28 件', cost: 'RM 117.60', rev: 'RM 420.00', profit: '+RM 302.40' }
+          ]
+        },
+        month: {
+          rev: 'RM 6,912.00', cost: 'RM 1,949.60', profit: '+RM 4,962.40', pcs: '已售 456 件',
+          pay: { cash: 'RM 2,480.00', card: 'RM 2,112.00', transfer: 'RM 1,360.00', ewallet: 'RM 960.00' },
+          items: [
+            { name: '焦糖黄油可颂', pcs: '152 件', cost: 'RM 623.20', rev: 'RM 2,128.00', profit: '+RM 1,504.80' },
+            { name: '豆蔻肉桂卷', pcs: '134 件', cost: 'RM 415.40', rev: 'RM 1,608.00', profit: '+RM 1,192.60' },
+            { name: '酸种乡村面包', pcs: '58 个', cost: 'RM 475.60', rev: 'RM 1,624.00', profit: '+RM 1,148.40' },
+            { name: '肉桂布里欧修', pcs: '112 件', cost: 'RM 435.40', rev: 'RM 1,552.00', profit: '+RM 1,116.60' }
+          ]
+        }
+      };
+
+      const chips = document.querySelectorAll('.range-chip');
+      const revEl = document.getElementById('det-revenue');
+      const costEl = document.getElementById('det-cost');
+      const profitEl = document.getElementById('det-profit');
+      const pcsEl = document.getElementById('det-pcs-sold');
+      const listEl = document.getElementById('det-items-list');
+
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const d = DATA[chip.dataset.range];
+          if (!d) return;
+          chips.forEach(c => {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          });
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+          chip.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+
+          revEl.textContent = d.rev;
+          costEl.textContent = d.cost;
+          profitEl.textContent = d.profit;
+          pcsEl.textContent = d.pcs;
+          document.getElementById('pay-cash').textContent = d.pay.cash;
+          document.getElementById('pay-card').textContent = d.pay.card;
+          document.getElementById('pay-transfer').textContent = d.pay.transfer;
+          document.getElementById('pay-ewallet').textContent = d.pay.ewallet;
+
+          listEl.innerHTML = d.items.map(it => `
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">${it.name}</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">${it.pcs} · 成本 ${it.cost}</span>
+              </div>
+              <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">${it.rev}</span>
+                <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">${it.profit}</span>
+              </div>
+            </div>
+          `).join('');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

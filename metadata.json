@@ -1,0 +1,6 @@
+{
+  "name": "Nynsbake",
+  "description": "Nynsbake artisanal bakery recipe cost calculator, ingredient pantry unit pricing, sales register, and financial detail report.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

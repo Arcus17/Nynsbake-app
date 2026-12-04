@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="zh-Hans"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>烘焙品与单件成本 — Nynsbake</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="62cf5de13dc0fc94===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D99B26',
+        'success': '#2F6B4F',
+        'on-success': '#FFFFFF',
+        'warning': '#9F6D00',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#973311',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A27',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#7F5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDBA45',
+        'light-on-secondary-container': '#6F4B00',
+        'light-tertiary': '#005C7A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00769B',
+        'light-on-tertiary-container': '#E1F3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F5',
+        'light-on-background': '#1C1C1A',
+        'light-surface': '#FCF9F5',
+        'light-surface-dim': '#DCDAD6',
+        'light-surface-bright': '#FCF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EF',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E5E2DE',
+        'light-on-surface': '#1C1C1A',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#31302E',
+        'light-inverse-on-surface': '#F3F0EC',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5E1600',
+        'dark-primary-container': '#B84A27',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#FDBA45',
+        'dark-on-secondary': '#432C00',
+        'dark-secondary-container': '#C08508',
+        'dark-on-secondary-container': '#342100',
+        'dark-tertiary': '#7DD1FA',
+        'dark-on-tertiary': '#003547',
+        'dark-tertiary-container': '#00769B',
+        'dark-on-tertiary-container': '#E1F3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131311',
+        'dark-on-background': '#E5E2DE',
+        'dark-surface': '#131311',
+        'dark-surface-dim': '#131311',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C1A',
+        'dark-surface-container': '#20201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DE',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B8',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E5E2DE',
+        'dark-inverse-on-surface': '#31302E',
+        'dark-inverse-primary': '#A53C1A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Bricolage Grotesque"', 'sans-serif'],
+        'label': ['"Bricolage Grotesque"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-surface flex flex-col relative">
+
+    <!-- Shared App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">cookie</span>
+        <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Nynsbake</span>
+      </div>
+      <span class="font-mono text-mono-sm text-light-on-surface-variant bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs rounded-sm tabular-nums" data-design-text-token="mono-sm">MYR · g/ml</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Page Title & Primary Action -->
+      <section class="flex items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">烘焙品</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">点击任意配方调整原料用量与产量。</p>
+        </div>
+        <a href="../cost-calculator/CostCalculator.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change inline-flex items-center justify-center gap-gutter-xs shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">新建配方</span>
+        </a>
+      </section>
+
+      <!-- Ledger Summary Strip -->
+      <section class="grid grid-cols-2 gap-gutter-md">
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">平均单件成本</span>
+          <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">RM 4.30</span>
+        </div>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">平均毛利率 (<span id="recipe-count">6</span>)</span>
+          <span class="font-mono text-mono-lg text-success tabular-nums" data-design-text-token="mono-lg">71.4%</span>
+        </div>
+      </section>
+
+      <!-- Category Filter Chips -->
+      <section aria-label="筛选烘焙品" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" data-filter="all" class="filter-chip min-h-[36px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">全部 (6)</span>
+        </button>
+        <button type="button" data-filter="viennoiserie" class="filter-chip min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm whitespace-nowrap hover:border-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">起酥点心</span>
+        </button>
+        <button type="button" data-filter="breads" class="filter-chip min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm whitespace-nowrap hover:border-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">欧包</span>
+        </button>
+        <button type="button" data-filter="buns" class="filter-chip min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm whitespace-nowrap hover:border-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">餐包与司康</span>
+        </button>
+      </section>
+
+      <!-- Sort & Count Row -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">配方列表</span>
+        <label class="inline-flex items-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">排序:</span>
+          <select id="sort-select" aria-label="排序方式" class="min-h-[36px] pl-gutter-sm pr-7 py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="default">默认</option>
+            <option value="cost-asc">单件成本最低</option>
+            <option value="margin-desc">毛利率最高</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- 2-Column Batch Grid -->
+      <section aria-label="烘焙品列表" class="grid grid-cols-2 items-stretch gap-gutter-md" id="batch-grid">
+
+        <!-- Card 1 -->
+        <a href="../cost-calculator/CostCalculator.html" data-category="viennoiserie" data-order="1" data-cost="4.10" data-margin="70.7" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="batch-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <header class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">12 件 · RM 49.20</span>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">焦糖黄油可颂</h2>
+          </header>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-baseline justify-between">
+              <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">RM 4.10</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">/ 件</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">售 RM 14.00</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">70.7%</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="../cost-calculator/CostCalculator.html" data-category="breads" data-order="2" data-cost="8.20" data-margin="70.7" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="batch-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <header class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">4 个 · RM 32.80</span>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">酸种乡村面包</h2>
+          </header>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-baseline justify-between">
+              <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">RM 8.20</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">/ 个</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">售 RM 28.00</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">70.7%</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="../cost-calculator/CostCalculator.html" data-category="buns" data-order="3" data-cost="3.10" data-margin="74.2" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="batch-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <header class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">12 件 · RM 37.20</span>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">豆蔻肉桂卷</h2>
+          </header>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-baseline justify-between">
+              <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">RM 3.10</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">/ 件</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">售 RM 12.00</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">74.2%</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="../cost-calculator/CostCalculator.html" data-category="buns" data-order="4" data-cost="4.20" data-margin="72.0" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="batch-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <header class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">8 个 · RM 33.60</span>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">肉桂布里欧修</h2>
+          </header>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-baseline justify-between">
+              <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">RM 4.20</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">/ 个</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">售 RM 15.00</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">72.0%</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 5 -->
+        <a href="../cost-calculator/CostCalculator.html" data-category="buns" data-order="5" data-cost="2.80" data-margin="74.5" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="batch-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <header class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">10 件 · RM 28.00</span>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">蜂蜜燕麦司康</h2>
+          </header>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-baseline justify-between">
+              <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">RM 2.80</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">/ 件</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">售 RM 11.00</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">74.5%</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 6 -->
+        <a href="../cost-calculator/CostCalculator.html" data-category="viennoiserie" data-order="6" data-cost="3.40" data-margin="66.0" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="batch-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <header class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">16 件 · RM 54.40</span>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">杏仁费南雪</h2>
+          </header>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-baseline justify-between">
+              <span class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">RM 3.40</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">/ 件</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">售 RM 10.00</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">66.0%</span>
+            </div>
+          </div>
+        </a>
+
+      </section>
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="主导航" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-20 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-5">
+      <a href="../baked-goods/BakedGoods.html" aria-current="page" class="min-h-[60px] py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">bakery_dining</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">烘焙品</span>
+      </a>
+      <a href="../cost-calculator/CostCalculator.html" class="min-h-[60px] py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calculate</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">计算器</span>
+      </a>
+      <a href="../pantry-prices/PantryPrices.html" class="min-h-[60px] py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">原料库</span>
+      </a>
+      <a href="../sales-register/SalesRegister.html" class="min-h-[60px] py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">point_of_sale</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">收银</span>
+      </a>
+      <a href="../sales-detail/SalesDetail.html" class="min-h-[60px] py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">summarize</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">明细</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const grid = document.getElementById('batch-grid');
+      const cards = Array.from(document.querySelectorAll('.batch-card'));
+      const countEl = document.getElementById('recipe-count');
+      const sortSelect = document.getElementById('sort-select');
+
+      sortSelect.addEventListener('change', () => {
+        const mode = sortSelect.value;
+        const sorted = [...cards].sort((a, b) => {
+          if (mode === 'cost-asc') return parseFloat(a.dataset.cost) - parseFloat(b.dataset.cost);
+          if (mode === 'margin-desc') return parseFloat(b.dataset.margin) - parseFloat(a.dataset.margin);
+          return parseInt(a.dataset.order, 10) - parseInt(b.dataset.order, 10);
+        });
+        sorted.forEach(card => grid.appendChild(card));
+      });
+
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const filter = chip.dataset.filter;
+          chips.forEach(c => {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          });
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+          chip.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+
+          let visible = 0;
+          cards.forEach(card => {
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('hidden', !match);
+            if (match) visible++;
+          });
+          if (countEl) countEl.textContent = String(visible);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
